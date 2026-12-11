@@ -98,7 +98,7 @@
         if (els.best) els.best.textContent = best;
       }
       if (els.title) els.title.textContent = "Time’s up!";
-      if (els.sub) els.sub.textContent = "You caught " + state.score + " M&M’S. Personal best: " + best + ".";
+      if (els.sub) els.sub.textContent = "You caught " + state.score + " M&M'S. Personal best: " + best + ".";
       if (els.start) els.start.textContent = "Play again";
       if (els.overlay) els.overlay.hidden = false;
     }

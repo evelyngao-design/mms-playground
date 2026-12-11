@@ -37,7 +37,7 @@
   --container: 1140px;
 }
 
-/* Colour themes driven by the header dots */
+/* Color themes driven by the header dots */
 :root[data-theme="yellow"] { --accent: var(--yellow); --accent-ink: var(--ink); }
 :root[data-theme="blue"]   { --accent: var(--blue);   --accent-ink: #FFFFFF; }
 :root[data-theme="green"]  { --accent: var(--green);  --accent-ink: #FFFFFF; }
@@ -375,12 +375,6 @@ img, svg { max-width: 100%; }
   margin-top: 1.6rem;
 }
 
-.hero__note {
-  margin-top: 1.2rem;
-  font-size: .85rem;
-  color: var(--muted);
-}
-
 .hero__visual {
   position: relative;
   display: grid;
@@ -556,7 +550,7 @@ img, svg { max-width: 100%; }
   .brand-intro { display: none !important; }
 }
 
-/* ---------- 8. Colour strip ---------- */
+/* ---------- 8. Color strip ---------- */
 .color-strip {
   display: grid;
   grid-template-columns: repeat(6, 1fr);

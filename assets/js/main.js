@@ -7,7 +7,7 @@
   var root = document.documentElement;
   var STORAGE_KEY = "mm-theme";
 
-  /* ---- colour theme dots ---- */
+  /* ---- color theme dots ---- */
   try {
     var saved = localStorage.getItem(STORAGE_KEY);
     if (saved) root.dataset.theme = saved;
@@ -94,8 +94,8 @@
       tilt: "-1.2deg",
       tagline: "Confident, charismatic and quick-witted.",
       quote: "“I instinctively know I have great instincts.”",
-      story: "Red treats leadership as a natural role. The official character guide describes him as the crew’s self-appointed leader, with great instincts and a sharp sense of humour.",
-      traits: ["Confident", "Charismatic", "Leader"]
+      story: "Red treats leadership as a natural role. He's the crew's self-appointed leader, with great instincts and a sharp sense of humor.",
+      traits: ["Instincts", "Quick wit", "In charge"]
     },
     {
       name: "Yellow",
@@ -106,8 +106,8 @@
       tilt: "1deg",
       tagline: "Lovable, sweet and optimistic.",
       quote: "“My favorite thing about today is everything.”",
-      story: "Yellow is the cheerful friend of the crew. His lovable, optimistic personality is the centre of his official profile — no elaborate backstory required.",
-      traits: ["Sweet", "Goofy", "Optimistic"]
+      story: "Yellow is the cheerful friend of the crew. Sweet, goofy, and easy to like, he doesn't need an elaborate backstory.",
+      traits: ["Goofy", "Friendly", "Snack first"]
     },
     {
       name: "Blue",
@@ -118,8 +118,8 @@
       tilt: "-0.8deg",
       tagline: "Cool, calm and collected.",
       quote: "“I woke up like this.”",
-      story: "Blue brings a relaxed counterpoint to the group’s louder personalities. The official guide emphasises his chill attitude and laid-back energy.",
-      traits: ["Cool", "Calm", "Collected"]
+      story: "Blue is the crew's low-key counterpoint, relaxed and unbothered by the louder personalities around him.",
+      traits: ["Chill", "Unbothered", "Low-key"]
     },
     {
       name: "Green",
@@ -130,8 +130,8 @@
       tilt: "1.3deg",
       tagline: "Style, charm and plenty of confidence.",
       quote: "“I’m too busy shining to throw shade.”",
-      story: "Green is confident, self-assured and comfortable in her own skin. Her bold personality and sense of style have made her one of the brand’s most recognisable mascots.",
-      traits: ["Confident", "Stylish", "Self-assured"]
+      story: "Green is comfortable in her own skin. Her bold personality and sense of style have made her one of the brand's most recognizable mascots.",
+      traits: ["Bold", "Stylish", "Spotlight"]
     },
     {
       name: "Orange",
@@ -142,8 +142,8 @@
       tilt: "-1deg",
       tagline: "Anxious, cautious and endearing.",
       quote: "“I find your lack of concern extremely concerning.”",
-      story: "Orange worries about things the rest of the crew might ignore. That anxious but relatable personality is the defining feature of his official character profile.",
-      traits: ["Anxious", "Cautious", "Endearing"]
+      story: "Orange worries about things the rest of the crew might ignore. That anxious but relatable side is what makes him stand out.",
+      traits: ["Worrier", "Careful", "Lovable"]
     },
     {
       name: "Brown",
@@ -154,8 +154,8 @@
       tilt: "0.9deg",
       tagline: "Wit, composure and a no-nonsense approach.",
       quote: "“Not bossy. Just the boss.”",
-      story: "Brown is smart, sophisticated and direct. The official character guide describes her as bringing wit and composure to the crew.",
-      traits: ["Smart", "Sophisticated", "No-nonsense"]
+      story: "Brown brings wit and composure to the crew, direct and composed in almost every situation.",
+      traits: ["Smart", "Composed", "Straight talk"]
     }
   ];
 

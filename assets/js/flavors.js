@@ -1,5 +1,5 @@
 /* =========================================================
-   Flavors page — filterable catalogue + candy designer
+   Flavors page — filterable catalog + candy designer
    ========================================================= */
 (function () {
   "use strict";
@@ -8,12 +8,12 @@
   var flavors = [
     { name: "Milk Chocolate", type: "chocolate", label: "Chocolate", color: "#E4002B", sweet: 4, texture: "Smooth", note: "The 1941 original. Still undefeated." },
     { name: "Peanut", type: "peanut", label: "Peanut", color: "#FFC72C", sweet: 3, texture: "Crunchy", note: "A whole roasted peanut in a chocolate shell." },
-    { name: "Peanut Butter", type: "peanut", label: "Peanut", color: "#FF7900", sweet: 4, texture: "Creamy", note: "Soft peanut butter centre, zero regrets." },
+    { name: "Peanut Butter", type: "peanut", label: "Peanut", color: "#FF7900", sweet: 4, texture: "Creamy", note: "Soft peanut butter center, no messy hands required." },
     { name: "Crispy", type: "crispy", label: "Crispy", color: "#0057B8", sweet: 3, texture: "Crispy", note: "Crisped rice that snaps back." },
     { name: "Caramel", type: "chocolate", label: "Chocolate", color: "#C8761B", sweet: 5, texture: "Gooey", note: "Molten caramel with a chocolate coat." },
     { name: "Pretzel", type: "crispy", label: "Crispy", color: "#6B4C3A", sweet: 2, texture: "Salty", note: "Sweet shell, salty pretzel crunch." },
     { name: "Almond", type: "peanut", label: "Peanut", color: "#9C6B3F", sweet: 3, texture: "Nutty", note: "A whole almond doing the heavy lifting." },
-    { name: "Dark Chocolate", type: "chocolate", label: "Chocolate", color: "#5C3A2E", sweet: 2, texture: "Intense", note: "Seventy percent cacao, one hundred percent mood." },
+    { name: "Dark Chocolate", type: "chocolate", label: "Chocolate", color: "#5C3A2E", sweet: 2, texture: "Intense", note: "Deep, bittersweet cocoa, one hundred percent mood." },
     { name: "Fudge Brownie", type: "chocolate", label: "Chocolate", color: "#7B3F00", sweet: 5, texture: "Fudgy", note: "Brownie batter hiding in the middle." },
     { name: "Cold Brew", type: "limited", label: "Limited", color: "#3B2A20", sweet: 3, texture: "Bold", note: "Coffee in the shell. Study fuel." },
     { name: "Strawberry", type: "fruity", label: "Fruity", color: "#E8336D", sweet: 5, texture: "Fruity", note: "Berry-forward, unapologetically pink." },
@@ -539,7 +539,7 @@
 
   function renderCreationCard() {
     var displayName = state.name.trim() || "My M&M";
-    var flavourName = state.color.adj + " " + state.fillings[0] + " " + sweetWords[state.sweet - 1];
+    var flavorName = state.color.adj + " " + state.fillings[0] + " " + sweetWords[state.sweet - 1];
     var shape = shapes[state.shape];
     return ensureCardFonts()
       .then(function () {
@@ -584,7 +584,7 @@
 
         ctx.fillStyle = muted;
         ctx.font = '700 23px "Nunito", Arial, sans-serif';
-        ctx.fillText(flavourName, 540, 278);
+        ctx.fillText(flavorName, 540, 278);
 
         [[70, 320], [560, 320]].forEach(function (panel) {
           roundedRect(ctx, panel[0], panel[1], 450, 500, 28);
@@ -656,7 +656,7 @@
         ctx.textAlign = "center";
         ctx.fillStyle = muted;
         ctx.font = '700 16px "Nunito", Arial, sans-serif';
-        ctx.fillText("Made in the M&M’S Flavour Lab · Independent student brand study", 540, 1040);
+        ctx.fillText("Made in the M&M'S Flavor Lab · Independent student brand study", 540, 1040);
 
         return canvas;
       });
@@ -684,7 +684,7 @@
 
   document.getElementById("designer-share").addEventListener("click", function () {
     var displayName = state.name.trim() || "My M&M";
-    var shareText = "Meet “" + displayName + "”, my M&M’S creation: " +
+    var shareText = "Meet “" + displayName + "”, my M&M'S creation: " +
       shapes[state.shape].label + " shape, " + state.fillings[0] + " filling, sweetness " + state.sweet + "/5.";
     hint.textContent = "Preparing your creation to share…";
     renderCreationCard().then(function (canvas) {
