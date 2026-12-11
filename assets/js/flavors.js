@@ -82,8 +82,14 @@
 
   progressDots.innerHTML = steps.map(function () { return "<i></i>"; }).join("");
 
-  function showStep(index) {
-    currentStep = Math.max(0, Math.min(index, steps.length - 1));
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var desktopQuery = window.matchMedia("(min-width: 900px)");
+  var controls = document.querySelector(".designer-controls");
+
+  function showStep(index, silent) {
+    var next = Math.max(0, Math.min(index, steps.length - 1));
+    var direction = next >= currentStep ? 1 : -1;
+    currentStep = next;
     steps.forEach(function (step, i) { step.hidden = i !== currentStep; });
     backButton.disabled = currentStep === 0;
     nextButton.style.display = currentStep === steps.length - 1 ? "none" : "";
@@ -93,7 +99,52 @@
     Array.from(progressDots.children).forEach(function (dot, i) {
       dot.classList.toggle("is-active", i <= currentStep);
     });
+    if (!silent && !reduceMotion) {
+      var active = steps[currentStep];
+      active.classList.remove("is-entering");
+      void active.offsetWidth;
+      active.style.setProperty("--step-dir", String(direction));
+      active.classList.add("is-entering");
+    }
   }
+
+  function equalizeSteps() {
+    if (!controls) return;
+    if (!desktopQuery.matches) {
+      controls.style.minHeight = "";
+      return;
+    }
+    controls.style.minHeight = "";
+    controls.style.alignSelf = "start";
+    var start = currentStep;
+    var tallest = 0;
+    for (var i = 0; i < steps.length; i++) {
+      showStep(i, true);
+      tallest = Math.max(tallest, controls.offsetHeight);
+    }
+    controls.style.alignSelf = "";
+    controls.style.minHeight = tallest + "px";
+    showStep(start, true);
+  }
+
+  var resizeTimer;
+  window.addEventListener("resize", function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = window.setTimeout(equalizeSteps, 150);
+  });
+  if (desktopQuery.addEventListener) {
+    desktopQuery.addEventListener("change", equalizeSteps);
+  }
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function () {
+      requestAnimationFrame(function () {
+        requestAnimationFrame(equalizeSteps);
+      });
+    });
+  }
+  window.addEventListener("load", function () {
+    window.setTimeout(equalizeSteps, 200);
+  });
 
   function hexToHsl(hex) {
     var r = parseInt(hex.slice(1, 3), 16) / 255;
@@ -713,4 +764,5 @@
   customInput.value = state.color.hex;
   updateDesigner();
   showStep(0);
+  equalizeSteps();
 })();

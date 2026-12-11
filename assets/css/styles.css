@@ -1252,7 +1252,17 @@ img, svg { max-width: 100%; }
 
 .designer-controls {
   padding: clamp(1.2rem, 3vw, 2rem);
+  display: flex;
+  flex-direction: column;
   border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+.designer-controls > .designer__step {
+  flex: 0 0 auto;
+}
+
+.designer-controls > .designer-actions--primary {
+  margin-top: auto;
 }
 
 .designer-progress {
@@ -1288,6 +1298,27 @@ img, svg { max-width: 100%; }
 .designer__step[hidden],
 .designer-actions[hidden] {
   display: none !important;
+}
+
+.designer__step.is-entering {
+  animation: step-in .3s cubic-bezier(.22, .7, .3, 1) both;
+}
+
+@keyframes step-in {
+  from {
+    opacity: 0;
+    transform: translateX(calc(var(--step-dir, 1) * 18px));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .designer__step.is-entering {
+    animation: none;
+  }
 }
 
 .character-source {
