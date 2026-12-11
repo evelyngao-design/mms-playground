@@ -567,7 +567,7 @@
         ctx.textAlign = "left";
         ctx.textBaseline = "alphabetic";
         ctx.font = '400 52px "Alfa Slab One", Georgia, serif';
-        ctx.fillText("m&m’s", 82, 124);
+        ctx.fillText("m&m's", 82, 124);
         ctx.textAlign = "right";
         ctx.font = '800 22px "Nunito", Arial, sans-serif';
         ctx.fillText("FLAVOUR LAB", 994, 113);

@@ -129,7 +129,7 @@
       face: "sassy",
       tilt: "1.3deg",
       tagline: "Style, charm and plenty of confidence.",
-      quote: "“I’m too busy shining to throw shade.”",
+      quote: "“I'm too busy shining to throw shade.”",
       story: "Green is comfortable in her own skin. Her bold personality and sense of style have made her one of the brand's most recognizable mascots.",
       traits: ["Bold", "Stylish", "Spotlight"]
     },
