@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="red">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Play — M&amp;M'S Playground</title>
+  <meta name="description" content="Two tiny games: catch falling M&M'S and flip a memory grid.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23E4002B'/%3E%3Ctext x='50' y='68' font-size='52' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3Em%3C/text%3E%3C/svg%3E">
+  <script>try{var t=localStorage.getItem("mm-theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;500;600;700;800&family=Alfa+Slab+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html">
+        <span class="brand__candy" aria-hidden="true">m</span>
+        <span class="brand__text">m&amp;m's<small>Playground</small></span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <a href="characters.html">Characters</a>
+        <a href="flavors.html">Flavors</a>
+        <a href="play.html">Play</a>
+        <a href="story.html">Story</a>
+        <a href="stores.html">Stores</a>
+      </nav>
+      <div class="theme-dots" role="group" aria-label="Pick an accent colour">
+        <button class="theme-dot" type="button" data-theme-option="red" style="--dot:#E4002B" aria-label="Red theme"></button>
+        <button class="theme-dot" type="button" data-theme-option="yellow" style="--dot:#FFC72C" aria-label="Yellow theme"></button>
+        <button class="theme-dot" type="button" data-theme-option="blue" style="--dot:#0057B8" aria-label="Blue theme"></button>
+        <button class="theme-dot" type="button" data-theme-option="green" style="--dot:#00A651" aria-label="Green theme"></button>
+        <button class="theme-dot" type="button" data-theme-option="orange" style="--dot:#FF7900" aria-label="Orange theme"></button>
+        <button class="theme-dot" type="button" data-theme-option="brown" style="--dot:#6B4C3A" aria-label="Brown theme"></button>
+      </div>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <header class="page-head">
+        <p class="kicker">Take a candy break</p>
+        <h1>Play with your food</h1>
+        <p class="lead">Two tiny games for a very sweet break. Pick one and play.</p>
+        <div class="chips" style="margin-top:1.2rem" role="navigation" aria-label="Games on this page">
+          <a class="chip" href="#catch" style="text-decoration:none">Catch</a>
+          <a class="chip" href="#memory" style="text-decoration:none">Memory</a>
+        </div>
+      </header>
+
+      <section class="section" id="catch" aria-labelledby="catch-heading">
+        <div class="game-panel">
+          <div class="game-panel__head">
+            <p class="kicker">30-second challenge</p>
+            <h2 id="catch-heading">Catch the M&amp;M'S</h2>
+            <p>A sugar rush is falling from the sky! Slide the cup, catch as many candies as you can in 30 seconds, and beat your best score.</p>
+            <div class="game-panel__meta">
+              <span>30 seconds</span>
+              <span>Mouse / touch / keys</span>
+              <span>Best on this device</span>
+            </div>
+          </div>
+          <div>
+            <div class="hud">
+              <span class="hud__item">Score <strong id="catch-score">0</strong></span>
+              <span class="hud__item">Time <strong id="catch-time">30</strong></span>
+              <span class="hud__item">Best <strong id="catch-best">0</strong></span>
+            </div>
+            <div class="game-frame">
+              <canvas id="catch-canvas" width="800" height="460" aria-label="Catch falling candy with the cup at the bottom"></canvas>
+              <div class="game-overlay" id="catch-overlay">
+                <p class="game-overlay__title" id="catch-overlay-title">Ready to catch?</p>
+                <p id="catch-overlay-sub">Move the cup with your mouse, finger, or arrow keys.</p>
+                <button class="btn" id="catch-start" type="button">Start game</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="memory" aria-labelledby="memory-heading">
+        <div class="game-panel">
+          <div class="game-panel__head">
+            <p class="kicker">Colour-matching game</p>
+            <h2 id="memory-heading">Match the colours</h2>
+            <p>Six colours, twelve cards, one very sweet memory test. Flip two at a time, find every pair, and see if you can finish in fewer moves.</p>
+            <div class="game-panel__meta">
+              <span>6 pairs</span>
+              <span>Click / tap</span>
+              <span>Moves + timer</span>
+            </div>
+          </div>
+          <div>
+            <div class="hud">
+              <span class="hud__item">Moves <strong id="memory-moves">0</strong></span>
+              <span class="hud__item">Time <strong id="memory-time">0</strong>s</span>
+            </div>
+            <div class="memory-grid" id="memory-grid" aria-label="Memory card grid"></div>
+            <p class="game-status" id="memory-status" aria-live="polite">Find all six pairs.</p>
+            <button class="btn btn--sm btn--ghost" id="memory-restart" type="button">Shuffle again</button>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p>An independent student brand study celebrating the colour, character and playful spirit of M&amp;M’S. Not affiliated with Mars, Inc.</p>
+      <nav aria-label="Footer navigation">
+        <a href="characters.html">Characters</a>
+        <a href="flavors.html">Flavors</a>
+        <a href="play.html">Play</a>
+        <a href="story.html">Story</a>
+        <a href="stores.html">Stores</a>
+      </nav>
+      <p>© <span data-year>2026</span> M&amp;M'S Playground</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js?v=5"></script>
+  <script src="assets/js/games.js"></script>
+</body>
+</html>

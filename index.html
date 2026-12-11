@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="red">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>M&amp;M'S Playground — a fan-made candy universe</title>
+  <meta name="description" content="A playful, fan-made M&M'S concept site: meet the six characters, mix a flavour, and waste a perfectly good study break in the arcade.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23E4002B'/%3E%3Ctext x='50' y='68' font-size='52' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3Em%3C/text%3E%3C/svg%3E">
+  <script>try{var t=localStorage.getItem("mm-theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;500;600;700;800&family=Alfa+Slab+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="brand-intro" id="brand-intro" role="dialog" aria-modal="true" aria-label="Welcome to M&amp;M’S Playground" hidden>
+    <button class="brand-intro__skip" id="brand-intro-skip" type="button">Skip intro</button>
+    <div class="brand-intro__stage" aria-hidden="true">
+      <span class="intro-candy" style="--c:#FFC72C;--x:-260px;--y:-150px">m</span>
+      <span class="intro-candy" style="--c:#0057B8;--x:250px;--y:-140px">m</span>
+      <span class="intro-candy" style="--c:#00A651;--x:-240px;--y:140px">m</span>
+      <span class="intro-candy" style="--c:#FF7900;--x:250px;--y:145px">m</span>
+      <span class="intro-candy" style="--c:#6B4C3A;--x:0px;--y:-190px">m</span>
+      <span class="intro-candy" style="--c:#E4002B;--x:0px;--y:190px">m</span>
+      <div class="brand-intro__logo">m</div>
+      <div class="brand-intro__wordmark">m&amp;m’s</div>
+      <p class="brand-intro__tagline">Melts in your mouth, not in your hands.</p>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html">
+        <span class="brand__candy" aria-hidden="true">m</span>
+        <span class="brand__text">m&amp;m's<small>Playground</small></span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <a href="characters.html">Characters</a>
+        <a href="flavors.html">Flavors</a>
+        <a href="play.html">Play</a>
+        <a href="story.html">Story</a>
+        <a href="stores.html">Stores</a>
+      </nav>
+      <div class="theme-dots" role="group" aria-label="Pick an accent colour">
+        <button class="theme-dot" type="button" data-theme-option="red" style="--dot:#E4002B" aria-label="Red theme"></button>
+        <button class="theme-dot" type="button" data-theme-option="yellow" style="--dot:#FFC72C" aria-label="Yellow theme"></button>
+        <button class="theme-dot" type="button" data-theme-option="blue" style="--dot:#0057B8" aria-label="Blue theme"></button>
+        <button class="theme-dot" type="button" data-theme-option="green" style="--dot:#00A651" aria-label="Green theme"></button>
+        <button class="theme-dot" type="button" data-theme-option="orange" style="--dot:#FF7900" aria-label="Orange theme"></button>
+        <button class="theme-dot" type="button" data-theme-option="brown" style="--dot:#6B4C3A" aria-label="Brown theme"></button>
+      </div>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <section class="hero">
+        <div class="hero__copy">
+          <p class="kicker">M&amp;M’S · Since 1941</p>
+          <h1>Melts in your mouth.<br><em>Not in your hands.</em></h1>
+          <p class="lead">M&amp;M’S began with a simple idea in 1941: cover chocolate in a crisp sugar shell so it is easier to enjoy on the go. Today, those colourful candies are loved not only for their taste, but also for the characters and playful spirit behind the brand.</p>
+          <div class="hero__actions">
+            <a class="btn" href="characters.html">Meet the crew</a>
+            <a class="btn btn--ghost" href="story.html">Read the story</a>
+          </div>
+          <p class="hero__note">Unofficial fan project. Not affiliated with Mars, Inc.</p>
+        </div>
+
+        <div class="hero__visual" aria-hidden="true">
+          <div class="float-candy float-candy--1" data-hero-character="1"></div>
+          <div class="float-candy float-candy--2" data-hero-character="2"></div>
+          <div class="float-candy float-candy--3" data-hero-character="3"></div>
+          <div class="float-candy float-candy--4" data-hero-character="4"></div>
+
+          <div class="hero__candy" id="hero-candy"></div>
+        </div>
+      </section>
+    </div>
+
+    <nav class="color-strip" aria-label="Candy colours">
+      <a href="flavors.html" style="--stripe:#E4002B">Red</a>
+      <a href="flavors.html" style="--stripe:#FFC72C" class="is-light">Yellow</a>
+      <a href="flavors.html" style="--stripe:#0057B8">Blue</a>
+      <a href="flavors.html" style="--stripe:#00A651">Green</a>
+      <a href="flavors.html" style="--stripe:#FF7900">Orange</a>
+      <a href="flavors.html" style="--stripe:#6B4C3A">Brown</a>
+    </nav>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">Explore the brand</p>
+          <h2>Three ways into the world of M&amp;M'S</h2>
+          <p class="lead">Start with the characters, browse the flavour shelf, or take a break in the arcade. It is all part of the same candy universe.</p>
+        </div>
+
+        <div class="feature-grid">
+          <a class="card feature-card" href="characters.html" data-reveal>
+            <span class="feature-card__icon" aria-hidden="true">01</span>
+            <h3>Meet the crew</h3>
+            <p>Six colours, six personalities. Read their files and find out who actually runs the bag.</p>
+            <span class="feature-card__link">Read the files →</span>
+          </a>
+
+          <a class="card feature-card" href="flavors.html" data-reveal>
+            <span class="feature-card__icon" aria-hidden="true">02</span>
+            <h3>The flavour shelf</h3>
+            <p>From the 1941 original to limited-edition experiments. Filter the shelf and see what each colour tastes like.</p>
+            <span class="feature-card__link">Browse flavours →</span>
+          </a>
+
+          <a class="card feature-card" href="play.html" data-reveal>
+            <span class="feature-card__icon" aria-hidden="true">03</span>
+            <h3>Take a candy break</h3>
+            <p>Catch a falling sugar rush or put your memory to the test in two colourful mini-games.</p>
+            <span class="feature-card__link">Let’s play →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="container">
+        <div class="stats" data-reveal>
+          <div class="stat">
+            <span class="stat__num">1941</span>
+            <span class="stat__label">The year it started</span>
+          </div>
+          <div class="stat">
+            <span class="stat__num">100+</span>
+            <span class="stat__label">Countries reached</span>
+          </div>
+          <div class="stat">
+            <span class="stat__num">6</span>
+            <span class="stat__label">Signature colours</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="brand-title">
+      <div class="container brand-intro__grid">
+        <div class="brand-card" data-reveal aria-hidden="true">
+          <span class="brand-card__logo">m&amp;m's</span>
+          <p class="brand-card__line">Melts in your mouth, not in your hands.</p>
+          <div class="brand-card__dots">
+            <i style="--c:#E4002B"></i>
+            <i style="--c:#FFC72C"></i>
+            <i style="--c:#0057B8"></i>
+            <i style="--c:#00A651"></i>
+            <i style="--c:#FF7900"></i>
+            <i style="--c:#6B4C3A"></i>
+          </div>
+        </div>
+        <div data-reveal>
+          <p class="kicker">The brand, briefly</p>
+          <h2 id="brand-title">Born in 1941. Still refusing to melt.</h2>
+          <p>M&amp;M'S are button-shaped chocolates with a hard sugar shell around a chocolate centre, sold in six colours that have turned into six personalities. The shell was the original selling point: chocolate that could travel without turning into a puddle.</p>
+          <p>The name comes from the two men who launched it — Forrest Mars and Bruce Murrie. The line “melts in your mouth, not in your hands” arrived in 1954, the same year Peanut M&amp;M'S did. Everything else — the characters, the flagship stores, the limited-edition chaos — came after.</p>
+          <dl class="brand-facts">
+            <div><dt>Founded</dt><dd>1941</dd></div>
+            <div><dt>Founders</dt><dd>Mars &amp; Murrie</dd></div>
+            <div><dt>Owner</dt><dd>Mars, Inc.</dd></div>
+            <div><dt>Signature colours</dt><dd>Six</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="cta-band" data-reveal>
+          <div>
+            <h2>Design your own M&amp;M’S</h2>
+            <p>Name your candy, choose its shape and shell, mix the fillings, and combine eyes and a mouth to give it a personality.</p>
+          </div>
+          <a class="btn" href="flavors.html#designer">Open the flavour lab</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p>An independent student brand study celebrating the colour, character and playful spirit of M&amp;M’S. Not affiliated with Mars, Inc.</p>
+      <nav aria-label="Footer navigation">
+        <a href="characters.html">Characters</a>
+        <a href="flavors.html">Flavors</a>
+        <a href="play.html">Play</a>
+        <a href="story.html">Story</a>
+        <a href="stores.html">Stores</a>
+      </nav>
+      <p>© <span data-year>2026</span> M&amp;M'S Playground</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js?v=5"></script>
+  <script>
+    (function () {
+      var intro = document.getElementById("brand-intro");
+      if (!intro) return;
+      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var seen = false;
+      try { seen = sessionStorage.getItem("mm-intro-seen") === "1"; } catch (error) {}
+      if (reduce || seen) return;
+
+      var skip = document.getElementById("brand-intro-skip");
+      var finished = false;
+      var timer;
+      intro.hidden = false;
+      document.body.classList.add("intro-playing");
+      skip.focus({ preventScroll: true });
+
+      function finish() {
+        if (finished) return;
+        finished = true;
+        clearTimeout(timer);
+        intro.classList.add("is-leaving");
+        document.body.classList.remove("intro-playing");
+        try { sessionStorage.setItem("mm-intro-seen", "1"); } catch (error) {}
+        window.setTimeout(function () { intro.hidden = true; }, 450);
+      }
+
+      timer = window.setTimeout(finish, 2700);
+      skip.addEventListener("click", finish);
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") finish();
+      });
+    })();
+  </script>
+  <script>
+    document.getElementById("hero-candy").innerHTML = mmCharacterSVG(mmCrew[0]);
+    document.querySelectorAll("[data-hero-character]").forEach(function (el) {
+      el.innerHTML = mmCharacterSVG(mmCrew[Number(el.dataset.heroCharacter)]);
+    });
+  </script>
+</body>
+</html>
