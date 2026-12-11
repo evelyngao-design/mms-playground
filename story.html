@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;500;600;700;800&family=Alfa+Slab+One&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/styles.css?v=3">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -104,24 +104,96 @@
         <div class="section-head">
           <p class="kicker">Packaging</p>
           <h2 id="packs-title">The pack through the years</h2>
-          <p class="lead">Four simplified pack illustrations, one per era, showing how the packaging moved from plain paper tubes to bright, character-led designs. These are drawn for this project, not archive photographs.</p>
+          <p class="lead">Four simplified pack designs, from the 1941 paper tube to today’s character-led pouch. The years only mark the order — the packaging is the subject here.</p>
         </div>
         <div class="pack-gallery" role="list">
           <div class="pack" role="listitem">
-            <div class="pack__tube" style="--c:#6B4C3A"><span>1941</span></div>
-            <span class="pack__label">Paper tube era</span>
+            <div class="pack__art">
+              <svg viewBox="0 0 170 250" role="img" aria-label="1941 paper tube">
+                <ellipse cx="85" cy="228" rx="52" ry="7" fill="#17150F" opacity=".1"/>
+                <g stroke="#17150F" stroke-width="4" stroke-linejoin="round">
+                  <path d="M40 52h90v156a10 10 0 0 1-10 10H50a10 10 0 0 1-10-10Z" fill="#C89B6A"/>
+                  <ellipse cx="85" cy="52" rx="45" ry="10" fill="#A87B4D"/>
+                  <rect x="40" y="102" width="90" height="48" fill="#FFF3DC"/>
+                </g>
+                <text x="85" y="124" text-anchor="middle" font-family="Alfa Slab One, Georgia, serif" font-size="17" fill="#17150F">m&amp;m’s</text>
+                <text x="85" y="140" text-anchor="middle" font-family="Nunito, Arial, sans-serif" font-size="9" font-weight="800" letter-spacing="2" fill="#7C6554">PLAIN</text>
+              </svg>
+            </div>
+            <h3 class="pack__name">Paper tube</h3>
+            <span class="pack__year">1941</span>
           </div>
+
           <div class="pack" role="listitem">
-            <div class="pack__tube" style="--c:#FFC72C;--fg:#17150F"><span>1954</span></div>
-            <span class="pack__label">Peanut joins in</span>
+            <div class="pack__art">
+              <svg viewBox="0 0 170 250" role="img" aria-label="1954 peanut bag">
+                <ellipse cx="85" cy="232" rx="54" ry="7" fill="#17150F" opacity=".1"/>
+                <path d="M42 62l10-12 10 12 10-12 10 12 10-12 10 12 10-12 10 12 10-12 10 12v148a8 8 0 0 1-8 8H50a8 8 0 0 1-8-8Z"
+                      fill="#FFC72C" stroke="#17150F" stroke-width="4" stroke-linejoin="round"/>
+                <circle cx="85" cy="136" r="31" fill="#FFF3DC" stroke="#17150F" stroke-width="4"/>
+                <g stroke="#17150F" stroke-width="3">
+                  <ellipse cx="78" cy="136" rx="12" ry="16" transform="rotate(-25 78 136)" fill="#C98A4B"/>
+                  <ellipse cx="93" cy="136" rx="12" ry="16" transform="rotate(25 93 136)" fill="#C98A4B"/>
+                </g>
+                <text x="85" y="188" text-anchor="middle" font-family="Nunito, Arial, sans-serif" font-size="11" font-weight="800" letter-spacing="2" fill="#17150F">PEANUT</text>
+              </svg>
+            </div>
+            <h3 class="pack__name">Peanut pack</h3>
+            <span class="pack__year">1954</span>
           </div>
+
           <div class="pack" role="listitem">
-            <div class="pack__tube" style="--c:#E4002B"><span>1980s</span></div>
-            <span class="pack__label">Character packs</span>
+            <div class="pack__art">
+              <svg viewBox="0 0 170 250" role="img" aria-label="1980s character pack">
+                <ellipse cx="85" cy="228" rx="50" ry="7" fill="#17150F" opacity=".1"/>
+                <g stroke="#17150F" stroke-width="4" stroke-linejoin="round">
+                  <rect x="38" y="58" width="94" height="156" rx="8" fill="#E4002B"/>
+                  <path d="M38 58h94v16H38Z" fill="#B00022"/>
+                  <circle cx="85" cy="120" r="35" fill="#FFF3DC"/>
+                  <circle cx="85" cy="120" r="27" fill="#E4002B"/>
+                </g>
+                <g stroke="#17150F" stroke-width="2.5">
+                  <circle cx="77" cy="112" r="6" fill="#fff"/>
+                  <circle cx="93" cy="112" r="6" fill="#fff"/>
+                  <circle cx="77" cy="113" r="3" fill="#17150F" stroke="none"/>
+                  <circle cx="93" cy="113" r="3" fill="#17150F" stroke="none"/>
+                </g>
+                <g fill="none" stroke="#17150F" stroke-width="4" stroke-linecap="round">
+                  <path d="M70 103q7-5 14 0"/>
+                  <path d="M86 103q7-5 14 0"/>
+                  <path d="M79 124q6 5 12 0"/>
+                </g>
+                <text x="85" y="145" text-anchor="middle" font-family="Alfa Slab One, Georgia, serif" font-size="14" fill="#fff">m</text>
+                <text x="85" y="196" text-anchor="middle" font-family="Alfa Slab One, Georgia, serif" font-size="13" fill="#fff">m&amp;m’s</text>
+              </svg>
+            </div>
+            <h3 class="pack__name">Character pack</h3>
+            <span class="pack__year">1980s</span>
           </div>
+
           <div class="pack" role="listitem">
-            <div class="pack__tube" style="--c:#0057B8"><span>Today</span></div>
-            <span class="pack__label">Colourful character packs</span>
+            <div class="pack__art">
+              <svg viewBox="0 0 170 250" role="img" aria-label="Today's pouch with loose candies">
+                <ellipse cx="85" cy="230" rx="54" ry="7" fill="#17150F" opacity=".1"/>
+                <g stroke="#17150F" stroke-width="4" stroke-linejoin="round">
+                  <path d="M40 70h90v140a10 10 0 0 1-10 10H50a10 10 0 0 1-10-10Z" fill="#0057B8"/>
+                  <rect x="40" y="56" width="90" height="16" rx="5" fill="#003F86"/>
+                  <rect x="52" y="104" width="66" height="54" rx="10" fill="#FFF3DC"/>
+                </g>
+                <text x="85" y="130" text-anchor="middle" font-family="Alfa Slab One, Georgia, serif" font-size="15" fill="#17150F">m&amp;m’s</text>
+                <text x="85" y="144" text-anchor="middle" font-family="Nunito, Arial, sans-serif" font-size="7" font-weight="800" letter-spacing="1.5" fill="#7C6554">MILK CHOCOLATE</text>
+                <g stroke="#17150F" stroke-width="4">
+                  <circle cx="124" cy="46" r="13" fill="#FFC72C"/>
+                  <circle cx="144" cy="66" r="10" fill="#00A651"/>
+                  <circle cx="113" cy="34" r="9" fill="#FF7900"/>
+                </g>
+                <text x="124" y="51" text-anchor="middle" font-family="Alfa Slab One, Georgia, serif" font-size="12" fill="#fff">m</text>
+                <text x="144" y="70" text-anchor="middle" font-family="Alfa Slab One, Georgia, serif" font-size="10" fill="#fff">m</text>
+                <text x="113" y="38" text-anchor="middle" font-family="Alfa Slab One, Georgia, serif" font-size="9" fill="#fff">m</text>
+              </svg>
+            </div>
+            <h3 class="pack__name">Today’s pouch</h3>
+            <span class="pack__year">Today</span>
           </div>
         </div>
       </section>
