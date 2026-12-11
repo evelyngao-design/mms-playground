@@ -52,7 +52,7 @@
       start: document.getElementById("catch-start")
     };
 
-    var DURATION = 30;
+    var DURATION = 20;
     var state = {
       running: false,
       score: 0,

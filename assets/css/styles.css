@@ -1263,8 +1263,19 @@ img, svg { max-width: 100%; }
   flex: 0 0 auto;
 }
 
-.designer-controls > .designer-actions--primary {
-  margin-top: auto;
+/* Desktop pins the pills to the bottom of the taller panel. */
+@media (min-width: 900px) {
+  .designer-controls > .designer-actions--primary {
+    margin-top: auto;
+  }
+}
+
+/* Mobile has no fixed panel height, so every pill row gets the same gap. */
+@media (max-width: 899px) {
+  .designer-controls > .designer-actions {
+    margin-top: 1.6rem;
+    gap: 1.6rem .75rem;
+  }
 }
 
 .designer-progress {
