@@ -735,12 +735,23 @@
     }).join("");
 
     var chips = document.querySelectorAll("[data-filter]");
+    var reduceMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+
     chips.forEach(function (chip) {
       chip.addEventListener("click", function () {
         var value = chip.dataset.filter;
+        var shown = 0;
         chips.forEach(function (c) { c.setAttribute("aria-pressed", String(c === chip)); });
         grid.querySelectorAll(".flavor-card").forEach(function (card) {
-          card.hidden = value !== "all" && card.dataset.type !== value;
+          var visible = value === "all" || card.dataset.type === value;
+          card.hidden = !visible;
+          if (visible && !reduceMotionQuery.matches) {
+            card.classList.remove("is-popping");
+            void card.offsetWidth;
+            card.style.setProperty("--pop-i", String(shown));
+            card.classList.add("is-popping");
+            shown += 1;
+          }
         });
       });
     });

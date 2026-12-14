@@ -279,7 +279,7 @@
     size = size || 100;
     return '<svg viewBox="0 0 100 100" width="' + size + '" height="' + size +
       '" role="img" aria-hidden="true" focusable="false">' +
-      '<ellipse cx="50" cy="51" rx="44" ry="42" fill="' + color + '" stroke="#2B160C" stroke-width="5"/>' +
+      '<ellipse cx="50" cy="51" rx="44" ry="42" fill="' + color + '" stroke="#2B160C" stroke-width="6.5"/>' +
       '<ellipse cx="35" cy="34" rx="11" ry="6" fill="#fff" opacity=".16"/>' +
       '<text x="50" y="66" text-anchor="middle" font-family="Alfa Slab One, Georgia, serif" ' +
       'font-size="38" fill="#fff">m</text>' +

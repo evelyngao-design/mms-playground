@@ -648,10 +648,22 @@ img, svg { max-width: 100%; }
 .feature-card p { color: var(--muted); font-size: .95rem; margin-bottom: .6rem; }
 
 .feature-card__link {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
   margin-top: auto;
   font-family: var(--font-display);
   font-weight: 600;
   color: var(--ink);
+  transition: transform .25s var(--bounce);
+}
+
+.feature-card:hover .feature-card__link { transform: translateX(5px); }
+
+a.card:active {
+  transform: translate(1px, 2px);
+  box-shadow: 0 4px 0 var(--ink);
+  transition-duration: .08s;
 }
 
 /* ---------- 9b. Brand introduction ---------- */
@@ -963,10 +975,30 @@ img, svg { max-width: 100%; }
   gap: .2rem;
 }
 
+.flavor-card[hidden] { display: none; }
+
 .flavor-candy {
   width: 62px;
   height: 62px;
   margin-bottom: .5rem;
+  transition: transform .35s var(--bounce);
+}
+
+.card:hover .flavor-candy { transform: rotate(-8deg) scale(1.06); }
+
+/* Filtered cards pop back in, one after another. */
+.flavor-card.is-popping {
+  animation: card-pop .3s var(--bounce) both;
+  animation-delay: calc(var(--pop-i, 0) * 45ms);
+}
+
+@keyframes card-pop {
+  from { opacity: 0; transform: translateY(10px) scale(.98); }
+  to   { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flavor-card.is-popping { animation: none; }
 }
 
 .flavor-card h3 { font-size: 1.05rem; margin-bottom: .1em; }
