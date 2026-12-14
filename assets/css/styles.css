@@ -62,19 +62,33 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* Fine paper grain so flat colour reads as printed stock. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  opacity: .26;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.42'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+}
+
 h1, h2, h3, h4 {
   font-family: var(--font-display);
   font-weight: 800;
   line-height: 1.05;
   letter-spacing: -.01em;
   margin: 0 0 .5em;
+  text-wrap: balance;
 }
 
 h1 { font-size: clamp(2.3rem, 4.6vw, 3.7rem); }
 h2 { font-size: clamp(1.8rem, 3.4vw, 2.7rem); }
 h3 { font-size: 1.3rem; }
 
-p { margin: 0 0 1rem; }
+p { margin: 0 0 1rem; text-wrap: pretty; }
 
 a { color: inherit; }
 
@@ -579,17 +593,27 @@ img, svg { max-width: 100%; }
 
 /* ---------- 9. Cards ---------- */
 .card {
+  position: relative;
   background: var(--paper);
   border: var(--border);
   border-radius: var(--radius);
-  box-shadow: var(--shadow);
+  box-shadow: var(--shadow), 0 14px 24px -20px rgba(43, 22, 12, .45);
   padding: 1.6rem;
   transition: transform .22s var(--bounce), box-shadow .22s ease;
 }
 
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgba(43, 22, 12, .1);
+  border-radius: calc(var(--radius) - 7px);
+  pointer-events: none;
+}
+
 .card:hover {
   transform: translate(-3px, -4px) rotate(-.4deg);
-  box-shadow: 0 11px 0 var(--ink);
+  box-shadow: 0 11px 0 var(--ink), 0 22px 30px -20px rgba(43, 22, 12, .42);
 }
 
 .feature-grid {
@@ -1454,7 +1478,7 @@ img, svg { max-width: 100%; }
   border: var(--border);
   border-radius: var(--radius);
   background: var(--paper);
-  box-shadow: var(--shadow);
+  box-shadow: var(--shadow), 0 20px 30px -22px rgba(43, 22, 12, .5);
   padding: clamp(1.2rem, 3vw, 2rem);
   display: grid;
   grid-template-columns: 300px 1fr;
