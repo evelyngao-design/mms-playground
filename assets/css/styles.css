@@ -1491,13 +1491,30 @@ img, svg { max-width: 100%; }
   overflow: hidden;
   background: var(--cream);
   box-shadow: var(--shadow-sm);
+  aspect-ratio: 800 / 460;
 }
 
 .game-frame canvas {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
   touch-action: none;
+}
+
+/* Portrait phones get a tall stage, landscape phones a wide short one. */
+@media (max-width: 899px) {
+  .game-frame {
+    aspect-ratio: auto;
+    height: clamp(360px, 62vh, 560px);
+  }
+}
+
+@media (max-width: 899px) and (orientation: landscape) {
+  .game-frame {
+    height: clamp(240px, calc(100dvh - 150px), 420px);
+  }
 }
 
 .game-overlay {

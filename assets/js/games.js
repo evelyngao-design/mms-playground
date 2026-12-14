@@ -40,8 +40,8 @@
     if (!canvas) return;
 
     var ctx = canvas.getContext("2d");
-    var W = canvas.width;
-    var H = canvas.height;
+    var W = canvas.width || 800;
+    var H = canvas.height || 460;
     var els = {
       score: document.getElementById("catch-score"),
       time: document.getElementById("catch-time"),
@@ -80,6 +80,57 @@
       if (els.time) els.time.textContent = DURATION;
     }
 
+    function metrics() {
+      return {
+        basketW: clamp(W * 0.3, 92, 152),
+        basketH: clamp(H * 0.082, 28, 40),
+        bottom: H - clamp(H * 0.15, 40, 70),
+        candyMin: clamp(H * 0.033, 13, 19),
+        candyMax: clamp(H * 0.046, 17, 24)
+      };
+    }
+
+    var lastW = W;
+    var lastH = H;
+    var firstResize = true;
+
+    function resize() {
+      var rect = canvas.getBoundingClientRect();
+      var w = Math.round(rect.width);
+      var h = Math.round(rect.height);
+      if (!w || !h) return;
+
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var sx = lastW ? w / lastW : 1;
+      var sy = lastH ? h / lastH : 1;
+
+      W = w;
+      H = h;
+      lastW = w;
+      lastH = h;
+
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      if (firstResize) {
+        state.basketX = w / 2;
+        state.targetX = w / 2;
+        firstResize = false;
+      } else if (sx !== 1 || sy !== 1) {
+        var m = metrics();
+        state.candies.forEach(function (c) {
+          c.x *= sx;
+          c.y *= sy;
+          c.r = clamp(c.r * Math.min(sx, sy), m.candyMin, m.candyMax);
+        });
+        state.basketX = clamp(state.basketX * sx, m.basketW / 2 + 6, W - m.basketW / 2 - 6);
+        state.targetX = clamp(state.targetX * sx, m.basketW / 2 + 6, W - m.basketW / 2 - 6);
+      }
+
+      draw();
+    }
+
     function start() {
       if (state.running) return;
       reset();
@@ -105,11 +156,12 @@
 
     function spawnCandy() {
       var progress = DURATION - state.time;
+      var m = metrics();
       state.candies.push({
-        x: rand(30, W - 30),
-        y: -30,
-        r: rand(15, 21),
-        vy: rand(120, 190) + progress * 5,
+        x: rand(m.candyMax, W - m.candyMax),
+        y: -m.candyMax,
+        r: rand(m.candyMin, m.candyMax),
+        vy: rand(H * 0.26, H * 0.41) + progress * H * 0.011,
         color: pick(COLORS),
         rot: rand(-0.4, 0.4)
       });
@@ -125,9 +177,12 @@
       }
 
       /* basket controls */
+      var m = metrics();
+      var half = m.basketW / 2;
+
       if (state.keys.left || state.keys.right) {
-        state.basketX += (state.keys.right ? 1 : -1) * 520 * dt;
-        state.basketX = clamp(state.basketX, 70, W - 70);
+        state.basketX += (state.keys.right ? 1 : -1) * W * 0.62 * dt;
+        state.basketX = clamp(state.basketX, half + 6, W - half - 6);
         state.targetX = state.basketX;
       } else {
         state.basketX += (state.targetX - state.basketX) * Math.min(1, dt * 18);
@@ -142,10 +197,10 @@
       }
 
       /* falling + catching */
-      var basketTop = H - 74;
+      var basketTop = m.bottom;
       state.candies = state.candies.filter(function (c) {
         c.y += c.vy * dt;
-        if (c.y + c.r >= basketTop && c.y < basketTop + 46 && Math.abs(c.x - state.basketX) < 68 + c.r) {
+        if (c.y + c.r >= basketTop && c.y < basketTop + m.basketH + 14 && Math.abs(c.x - state.basketX) < half + c.r) {
           state.score += 1;
           if (els.score) els.score.textContent = state.score;
           return false;
@@ -194,15 +249,20 @@
       });
 
       /* basket */
+      var m = metrics();
       var bx = state.basketX;
-      var by = H - 74;
-      roundRect(ctx, bx - 62, by, 124, 36, 12);
+      var by = m.bottom;
+      var bw = m.basketW;
+      var bh = m.basketH;
+
+      roundRect(ctx, bx - bw / 2, by, bw, bh, bh * 0.34);
       ctx.fillStyle = "#fff";
       ctx.fill();
       ctx.lineWidth = 5;
       ctx.strokeStyle = INK;
       ctx.stroke();
-      roundRect(ctx, bx - 68, by - 8, 136, 16, 8);
+
+      roundRect(ctx, bx - bw / 2 - 7, by - 8, bw + 14, 16, 8);
       ctx.fillStyle = "#E4002B";
       ctx.fill();
       ctx.strokeStyle = INK;
@@ -221,9 +281,17 @@
 
     if (els.start) els.start.addEventListener("click", start);
 
-    canvas.addEventListener("pointermove", function (event) {
+    function aim(event) {
+      if (!state.running) return;
       var rect = canvas.getBoundingClientRect();
-      state.targetX = clamp((event.clientX - rect.left) * (W / rect.width), 70, W - 70);
+      var m = metrics();
+      state.targetX = clamp(event.clientX - rect.left, m.basketW / 2 + 6, W - m.basketW / 2 - 6);
+    }
+
+    canvas.addEventListener("pointermove", aim);
+    canvas.addEventListener("pointerdown", function (event) {
+      aim(event);
+      if (state.running) event.preventDefault();
     });
 
     window.addEventListener("keydown", function (event) {
@@ -242,7 +310,12 @@
       if (event.key === "ArrowRight") state.keys.right = false;
     });
 
-    draw();
+    if (window.ResizeObserver) {
+      new ResizeObserver(resize).observe(canvas);
+    } else {
+      window.addEventListener("resize", resize);
+    }
+    resize();
   })();
 
   /* ---------------------------------------------------------
