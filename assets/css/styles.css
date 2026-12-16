@@ -58,21 +58,10 @@ body {
   line-height: 1.65;
   color: var(--ink);
   background-color: var(--cream);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0%200%200%200%200.17%200%200%200%200%200.09%200%200%200%200%200.05%200%200%200%200.13%200'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
-}
-
-/* Fine paper grain so flat colour reads as printed stock. */
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 90;
-  pointer-events: none;
-  opacity: .45;
-  mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.45'/%3E%3C/svg%3E");
-  background-size: 160px 160px;
 }
 
 h1, h2, h3, h4 {
@@ -221,8 +210,7 @@ img, svg { max-width: 100%; }
   position: sticky;
   top: 0;
   z-index: 60;
-  background: rgba(255, 248, 240, .9);
-  backdrop-filter: blur(12px);
+  background: var(--paper);
   border-bottom: 3px solid var(--ink);
 }
 
@@ -2132,4 +2120,14 @@ a.card:active {
     transition-duration: .01ms !important;
   }
   [data-reveal] { opacity: 1; transform: none; }
+}
+
+/* Printed surfaces carry the same light paper grain as the page. */
+.card,
+.game-panel,
+.designer-preview,
+.brand-card,
+.pack__art {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0%200%200%200%200.17%200%200%200%200%200.09%200%200%200%200%200.05%200%200%200%200.13%200'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
 }
