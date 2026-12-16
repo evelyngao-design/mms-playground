@@ -776,6 +776,15 @@ a.card:active {
   color: var(--accent);
 }
 
+.stat__num--word {
+  font-size: clamp(1.05rem, 1.9vw, 1.35rem);
+  line-height: 1.15;
+  min-height: clamp(1.9rem, 4vw, 3rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
 .stat__label {
   font-size: .82rem;
   letter-spacing: .12em;
@@ -940,6 +949,13 @@ a.card:active {
   flex-wrap: wrap;
   gap: .6rem;
   margin-bottom: 1.8rem;
+}
+
+.rating-note {
+  margin: -1rem 0 1.5rem;
+  font-size: .82rem;
+  font-weight: 700;
+  color: var(--muted);
 }
 
 .chip {
